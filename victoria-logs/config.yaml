@@ -1,5 +1,5 @@
 name: VictoriaLogs (syslog fork)
-version: "1.52.0-fork2"
+version: "1.52.0-fork3"
 slug: victoria_logs_fork
 description: VictoriaLogs with native syslog listener (UDP/TCP 5514)
 webui: "http://[HOST]:[PORT:9428]/"
