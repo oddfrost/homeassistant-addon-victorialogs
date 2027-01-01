@@ -9,7 +9,7 @@ SYSLOGARGS=""
 if bashio::config.true 'enableSyslog'
 then
     SYSLOGPROTO=$(bashio::config 'syslogListenAddr')
-    SYSLOGARGS="-syslog.listenAddr=${SYSLOGPROTO}"
+    SYSLOGARGS="-syslog.listenAddr.udp=${SYSLOGPROTO} -syslog.listenAddr.tcp=${SYSLOGPROTO}"
     bashio::log.info "Enabling syslog listener on ${SYSLOGPROTO}"
 fi
 
