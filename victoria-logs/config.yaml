@@ -1,7 +1,7 @@
-name: VictoriaLogs
-version: "1.52.0"
-slug: victoria_logs
-description: The simple, resource-efficient and fast logs database that scales
+name: VictoriaLogs (syslog fork)
+version: "1.52.0-fork1"
+slug: victoria_logs_fork
+description: VictoriaLogs with native syslog listener (UDP/TCP 5514)
 webui: "http://[HOST]:[PORT:9428]/"
 ingress: true
 ingress_port: 9428
@@ -9,6 +9,8 @@ ingress_entry: select/vmui
 # host_network: true
 ports:
   9428/tcp: 9428
+  "5514/udp": 5514
+  "5514/tcp": 5514
 arch:
   - armhf
   - armv7
@@ -22,6 +24,8 @@ map:
 options:
   retention: "99y"
   additionalArguments: ""
+  enableSyslog: true
+  syslogListenAddr: "udp://:5514"
   enableHTTPAuth: false
   username: ""
   password: ""
@@ -29,6 +33,8 @@ options:
 schema:
   retention: "str?"
   additionalArguments: "str?"
+  enableSyslog: bool
+  syslogListenAddr: "str?"
   enableHTTPAuth: bool
   username: "str?"
   password: "password?"

@@ -3,6 +3,15 @@ set -e
 
 RETENTION=$(bashio::config 'retention')
 ARGS=$(bashio::config 'additionalArguments')
+SYSLOGARGS=""
+
+# Enable native syslog listener when the option is set (default: udp://:5514)
+if bashio::config.true 'enableSyslog'
+then
+    SYSLOGPROTO=$(bashio::config 'syslogListenAddr')
+    SYSLOGARGS="-syslog.listenAddr=${SYSLOGPROTO}"
+    bashio::log.info "Enabling syslog listener on ${SYSLOGPROTO}"
+fi
 
 
 HTTPAUTHARGS=""
@@ -14,4 +23,4 @@ fi
 
 bashio::log.info "Starting VictoriaLogs with retention set to $RETENTION"
 bashio::log.info "Starting VictoriaLogs with args set to $ARGS"
-"/victoria-logs-prod" "-storageDataPath" "/share/victoria-logs-data" -retentionPeriod $RETENTION $HTTPAUTHARGS $ARGS
+"/victoria-logs-prod" "-storageDataPath" "/share/victoria-logs-data" -retentionPeriod $RETENTION $HTTPAUTHARGS $SYSLOGARGS $ARGS
